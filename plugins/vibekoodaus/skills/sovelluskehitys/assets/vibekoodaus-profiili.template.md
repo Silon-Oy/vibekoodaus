@@ -9,7 +9,8 @@ description: >
 # <Company>: vibe-coding profile
 
 Values for the generic skill `sovelluskehitys`. The keys are explained in that skill's
-`references/profile.md`. Change this file only through the company's normal skill update route.
+`references/profile.md`. Change it only through a pull request to `<Org>/vibekoodaus`, as that
+file's "Changing the profile" says.
 
 ```yaml
 language: fi
@@ -17,6 +18,7 @@ identity:
   kind: google-workspace          # or microsoft-365
   domains: [example.fi]
 contacts:
+  owner: { name: ..., email: ..., github: ... }  # approves describing changes to this profile
   development: null               # or { name: ..., email: ..., can: [repositories, review] }
   silon: { name: Silon Oy, channel: "<email or request route>" }
   review: [silon]                 # who reviews rung 3 apps

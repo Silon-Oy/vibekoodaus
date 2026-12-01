@@ -5,9 +5,12 @@
 //    user is asked here instead.
 // 2. A Wrangler deploy is refused when wrangler.jsonc would let requests
 //    bypass Cloudflare Access or does not name the account.
+// 3. In the client's plugin repository, a push to the main branch and a merge
+//    are refused: a profile change takes effect only when a person merges it.
 // Written in Node so it runs the same on macOS and Windows.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { checkClientRepoCommand } from "./client-repo.mjs";
 import { checkConfigFile } from "./wrangler-config.mjs";
 
 function respond(decision, reason) {
@@ -35,6 +38,9 @@ if (/\bd1\s+time-travel\s+restore\b/.test(command)) {
       "Kysy käyttäjältä lupa tähän palautukseen ja kerro, mihin hetkeen palautetaan ja millä kirjanmerkillä palautuksen voi perua.",
   );
 }
+
+const clientRepoRefusal = checkClientRepoCommand(command, cwd);
+if (clientRepoRefusal) respond("deny", clientRepoRefusal);
 
 const deploy = /\bwrangler(@[\w.-]+)?\s+(deploy|versions\s+deploy|publish)\b/.test(command);
 if (deploy) {
