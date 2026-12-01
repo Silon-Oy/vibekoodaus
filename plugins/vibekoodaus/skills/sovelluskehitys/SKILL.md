@@ -158,6 +158,12 @@ self-contained request the user can forward (`references/human-steps.md`), recor
   in one round; "en tiedä" means you decide and say what you decided. Never ask what you can find
   out.
 - Say after each step what happens next and who does it. Commit often, as the user's own identity.
+- **When the same request does not get done**, because the user reports a second time that it
+  still does not work or because you see the code cannot do it where it runs: stop varying the
+  code. Find whether the cause is the code or where it runs, and tell the user which. Where it
+  runs (an Artifact, the app it is opened in, the platform) is changed by moving, not by more
+  attempts: on rung 0 propose the move (`references/rungs.md`, "Moving to the platform"),
+  elsewhere ask the technical contact. Never call it fixed before the user has seen it work.
 - **At every step that is technical for the user** (installing a tool, logging in to GitHub or the
   platform, accepting an invitation, a terminal command, an error they do not understand), tell
   them they can also ask the technical contact, `profile.contacts.development` or else

@@ -28,12 +28,23 @@ data leaks or quietly disappears. So propose the move the first time the work ne
 - data `profile.data.artifacts` does not allow, or data that must stay in the EU or be kept
   reliably for longer than the chat;
 - several people working on the same records, each seeing only what they may, or people outside
-  the company using it.
+  the company using it;
+- a feature the Artifact does not allow, whatever its code says. What an Artifact may do on the
+  device is decided by Claude and the app it is opened in, not by the code: for example whether a
+  button opens the phone's camera directly or only the gallery, notifications, files on the
+  device, or calls to other services. When a request depends on the device, say before building
+  that the Artifact may not get it, and ask the user to try it on their own phone.
 
-A rung 1 tool that others start to need moves the same way. Propose it once, in plain words: what
-the current form cannot do, what changes (it is built on the Code tab of the Claude desktop app
-and runs on the company's own platform behind the company login), and that the Artifact so far is
-the starting point of the definition. Then, on the Code tab, check the user's access to the
+The same holds when the work stalls: the user reports a second time that the same thing still
+does not work. Do not try a third variation of the code. Find whether the cause is the code or
+the Artifact: code that would work in an ordinary web page but not in the Artifact points to the
+Artifact. If it is the Artifact, say so plainly, and say what would work on the platform instead
+(an ordinary web page in the phone's browser, for the camera) and how sure you are of that.
+
+A rung 1 tool that others start to need moves the same way. Propose it when the need appears, in
+plain words: what the current form cannot do, what changes (it is built on the Code tab of the
+Claude desktop app and runs on the company's own platform behind the company login), and that the
+Artifact so far is the starting point of the definition. Then, on the Code tab, check the user's access to the
 platform (the platform file, "The user's access") before the first deploy. If the user wants to
 stay in the Artifact, keep it within rung 0 and say what it will not do.
 
