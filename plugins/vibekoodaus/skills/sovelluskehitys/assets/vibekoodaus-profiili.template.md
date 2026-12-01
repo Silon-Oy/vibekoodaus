@@ -20,7 +20,7 @@ identity:
 contacts:
   owner: { name: ..., email: ..., github: ... }  # approves describing changes to this profile
   development: null               # or { name: ..., email: ..., can: [repositories, review] }
-  silon: { name: Silon Oy, channel: "<email or request route>" }
+  silon: { name: "<person>, Silon Oy", channel: "<email or request route>" }  # the technical contact users may ask
   review: [silon]                 # who reviews rung 3 apps
 github:
   org: <Org>

@@ -24,7 +24,7 @@ Two keys need a check before Silon writes them:
 | `identity` | `google-workspace` or `microsoft-365`, and the company's email domains |
 | `contacts.owner` | The company's person who answers for the profile and approves describing changes to it (name, email, GitHub login) |
 | `contacts.development` | The company's own development contact, or `null` when there is none; `can` lists the steps they do |
-| `contacts.silon` | Silon's contact and channel; always present |
+| `contacts.silon` | Silon's contact person and channel; always present. Users are pointed to them at technical steps when there is no development contact |
 | `contacts.review` | Who reviews rung 3 apps: the development contact, Silon, or both |
 | `github.org` | The company's GitHub organisation |
 | `platform.name` | The platform file in `references/platforms/` |

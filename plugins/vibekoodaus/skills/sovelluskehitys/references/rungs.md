@@ -18,7 +18,24 @@ rung requires before anyone uses the new capability.
   shared storage is not in the EU and is visible to everyone the Artifact is shared with.
 - No schedule, no server-side secret, no calls to the company's systems except through the
   viewer's own connectors.
-- When an Artifact needs any of these, it becomes rung 2: say so and move to Claude Code.
+
+## Moving to the platform
+
+An Artifact that outgrows rung 0 gets worked around inside the chat, and the workaround is where
+data leaks or quietly disappears. So propose the move the first time the work needs one of:
+- something to happen when nobody has it open (a reminder, a nightly report);
+- a key or a company system the viewer's own connectors do not reach, an AI call included;
+- data `profile.data.artifacts` does not allow, or data that must stay in the EU or be kept
+  reliably for longer than the chat;
+- several people working on the same records, each seeing only what they may, or people outside
+  the company using it.
+
+A rung 1 tool that others start to need moves the same way. Propose it once, in plain words: what
+the current form cannot do, what changes (it is built on the Code tab of the Claude desktop app
+and runs on the company's own platform behind the company login), and that the Artifact so far is
+the starting point of the definition. Then, on the Code tab, check the user's access to the
+platform (the platform file, "The user's access") before the first deploy. If the user wants to
+stay in the Artifact, keep it within rung 0 and say what it will not do.
 
 ## A public app
 
