@@ -52,8 +52,17 @@ Plugin on kaikille asiakkaille sama. Asiakaskohtaisia ovat vain alustatili ja pr
    `gh auth setup-git`, koska repo on yksityinen) ja asentaa pluginit Code-välilehdellä
    (Plugins › Browse plugins). Ei vielä todennettu asiakkaalla.
 
+5. **Chatin skill**: plugin toimii vain Code-välilehdellä, joten tavalliseen Claude-chattiin
+   (Artifactit) tulee oma pieni skill `vibekoodaus-chat` pohjasta
+   `assets/chat-skill.template.md`. Se tallennetaan asiakkaan repoon `chat-skill/` ja ladataan
+   zip-tiedostona asiakkaan Claude-organisaation asetuksiin (Skills). Koko yleistä skilliä ei
+   ladata sinne, koska organisaation skillit näkyvät myös Code-välilehdellä ja skill latautuisi
+   kahdesti.
+
 **Uusi versio**: nosta `plugin.json`:n versio, merkitse julkaisu `claude plugin tag
-plugins/vibekoodaus` ja päivitä asiakkaiden repoissa `ref` ja `sha` pull requestilla. Repo on
+plugins/vibekoodaus` ja päivitä asiakkaiden repoissa `ref` ja `sha` pull requestilla. Jos `rungs.md`:n luvut "Rung 0"
+tai "Moving to the platform" muuttuvat, päivitä myös chatin skillin pohja ja asiakkaiden
+chatin skillit, ja lataa ne uudelleen. Repo on
 julkinen, joten tänne ei kirjoiteta asiakkaiden nimiä, tilitunnuksia eikä muita asiakastietoja.
 
 ## Hookin testaus
