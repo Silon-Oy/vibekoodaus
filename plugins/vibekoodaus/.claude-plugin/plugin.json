@@ -1,0 +1,6 @@
+{
+  "name": "vibekoodaus",
+  "version": "0.1.0",
+  "description": "Silonin yleinen vibekoodausplugin: sovellusten tekeminen Clauden kanssa ilman ohjelmointitaitoa, asiakasprofiilin säännöillä.",
+  "author": { "name": "Silon Oy" }
+}

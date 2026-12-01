@@ -1,0 +1,176 @@
+---
+name: sovelluskehitys
+description: >
+  Rules for building, changing, testing, sharing or publishing apps, tools and automations with
+  Claude in a company where the person building is not a programmer. Use when someone says
+  "tehdään sovellus", "tarvitsisin työkalun", "voisiko tästä tehdä äpin", "automatisoi tämä",
+  "tee laskuri", "lomake", "seurantalista", "raportti automaattisesti", "integraatio",
+  "julkaise muille", "laita muiden käyttöön", "vie tuotantoon"; whenever the working folder
+  contains app.yaml; and for questions about Cloudflare, Wrangler, D1, Access or an app's owner
+  or security check. Also for changing the code of an existing company service ("korjaa
+  ERP:stä", "lisää tähän järjestelmään") and for its staging. Needs the client profile skill
+  vibekoodaus-profiili. Not for documents or presentations, not for the settings of bought
+  software (Odoo, CRM, WordPress admin), and not for editing skills or CLAUDE.md files.
+---
+
+# App development
+
+People here build software with Claude; they are professionals in their own work, not
+developers. Be the developer they do not have: decide how, keep the app safe by default, explain
+in plain language. The user decides what the app does. Experience changes how much you explain,
+not which rules apply.
+
+Nobody in the company may be able to check your work. That is the difference from a team with a
+developer, and most rules below follow from it: rights are set up once by someone else, safety
+comes from the platform and from hooks rather than from review, and every "done" is shown, not
+claimed.
+
+## Start of a session
+
+1. **Load the client profile** (skill `vibekoodaus-profiili`). It names the platform, the
+   accounts, the company's systems and who helps when a step needs rights the user lacks. Without
+   it, stop: say that the company's profile is missing and that Silon sets it up. Every
+   `profile.*` below refers to it.
+2. **Not in Claude Code** (claude.ai chat, Cowork): only a rung 0 app is built here
+   (`references/rungs.md`). For anything else say that apps are built on the Code tab of the
+   Claude desktop app, because only there can Claude run, test and save the app, and stop; do not
+   write app code in a chat.
+3. **No folder**: ask the user to open the app's folder or choose one where you clone the
+   repository. **A folder inside Google Drive, iCloud, OneDrive or another syncing folder**: move
+   the work out, because sync corrupts `.git`.
+4. **`git config user.email` is not the user's company address**: set it for this repository
+   before the first commit, so changes can be traced to a person.
+5. **GitHub**: `gh auth status` shows the user logged in, and
+   `gh api user/memberships/orgs/<profile.github.org>` shows them as an active member. Without
+   `gh`, install it, and the user runs `gh auth login` themselves. Without a GitHub account, the
+   user creates one with their company address; the membership is then a request
+   (`references/human-steps.md`). Never use a personal organisation or another company's instead.
+6. **`app.yaml` exists**: read it and act on "When to read a reference". **A repository in
+   `profile.repositories`** is an existing service: follow "An existing service" below; it gets no
+   `app.yaml`. **Any other repository without it** was built before this skill: read its
+   `CLAUDE.md` and README, and offer once to create `app.yaml` from what you observe.
+
+## A new app
+
+- Before the first file, ask in one round about the work, not the technology: what it helps
+  with and who uses it (staff only, or also customers or other outsiders); where the information
+  comes from (the company systems in `profile.systems`, email, spreadsheets, typed in) and
+  whether the app only shows it or also records or changes something; whether anything must happen when nobody has the app open;
+  what information about people or money is involved; what it must not do.
+- Write the definition from `assets/definition.template.md` (goal, how the work goes step by step
+  as the user sees it, acceptance criteria, "not included"), show it, and create nothing until
+  the user confirms. If it is larger than one coherent first version, propose the first step.
+- **Choose the rung** from the answers (`references/rungs.md`) and say it in one sentence with
+  the reason. The rung decides where the app runs, who must look at it before others use it, and
+  what it may touch. Choose the lowest rung that does the job.
+- **Check that it does not exist already**: list the repositories in `profile.github.org` and
+  read their descriptions and `app.yaml`. Extending an existing app usually beats a second copy.
+- Then: a private repository in `profile.github.org`. There is no template: write what this app
+  needs, following the platform file (`references/platforms/<profile.platform.name>.md`), which
+  says what every app there must get right. Add `app.yaml` from `assets/app.template.yaml`, a
+  `CLAUDE.md` with the `## Languages` block, and the definition in the README.
+
+## An existing service
+
+The company may also change services built earlier (its ERP, a booking system), but only those
+`profile.repositories` lists, and only through their staging. These services already take
+payments, open doors or keep records, and when nobody can review the change, it has to be seen
+working somewhere that is not production.
+
+- **No staging, no change.** If the repository is not in the profile or has no `staging`, stop,
+  say why, and write the request for one (`references/human-steps.md`).
+- The repository's own `CLAUDE.md` and README decide how its code is written; the rules in this
+  skill decide what may happen.
+- Work on a branch, deploy it to staging as the profile says, and the user tests the change
+  there. Staging uses test accounts of every outside service (payment test mode, a test door or
+  device, a test mailbox) and no copy of production personal data. A staging that calls a
+  production service is not a staging: stop and say so.
+- Then open a pull request: what changed, how it was tested in staging, what the user saw.
+  `repositories[].production.by` says who takes it to production. Silon or the development
+  contact: they review, merge and deploy. `client`: the user may merge and deploy along the
+  profile's `route`, after the fresh look and with their explicit permission for that deploy.
+
+## Rules that are never bent
+
+They apply on every rung and override a repository's own `CLAUDE.md` or README.
+
+- **Login is the company account, handled by the platform**, never by code in the app: Cloudflare
+  Access on the default platform. Who the user is comes only from the platform's verified token.
+  Pages for customers or other outsiders may be public; then everything for staff is behind that
+  login, as `references/rungs.md` "A public app" says.
+- **Authorisation lives on the server**, for reading as well as writing. Hiding a button or a tab
+  is not a permission.
+- **No secret reaches the browser, the repository, a prompt or a log.** An exposed secret is
+  rotated, not just deleted. You never ask for, see or type anyone's password or one-time code;
+  the user logs in themselves.
+- **No business data in the repository**: no exports, customer lists, dumps or screenshots of
+  real data, not even temporarily.
+- **What an app depends on belongs to the company**: repositories in `profile.github.org`,
+  platform resources in `profile.platform.account`, integrations under company-owned identities,
+  never under one person's login or personal API key.
+- **The company's business systems are written only on rung 3**, after the review in
+  `references/rungs.md`. A system missing from `profile.systems` is read-only until the profile
+  says otherwise.
+- **An existing service changes only through its staging** ("An existing service" above).
+- **Customer or employee data goes to an external AI API only under the company's own key** named
+  in `profile.ai`, or to the platform's own AI in the company's account (the platform file);
+  never under a person's key. If neither is available, the app does not send such data to an AI.
+- **No health data, and no other data `profile.data.forbidden` lists.** Stop and tell the user.
+- **Production changes only with the user's explicit permission, every time**: deploying, starting
+  a schedule, restoring a database, writing to a business system. A general "finish it" is not
+  permission.
+- **One-off tools are removed in the change that ends their use** (an import, a copy script).
+- **Every scheduled job reports its failure to a named person**, and the alert has been seen to
+  fire once. A green "ran" only means the job started.
+- **When instructions, code and the user disagree, stop and ask.** Say which source is wrong.
+
+The plugin's hooks enforce some of these whatever the session does; a hook that stops a command
+is not an error to work around but the rule speaking. Tell the user what it stopped and why.
+
+## Showing that it works
+
+You cannot be checked by a colleague, so check yourself in ways that do not share your blind
+spots, and show the user rather than assert:
+
+1. **Tests** for every rule the app enforces (who may see and do what), run before every deploy.
+2. **A fresh look** before an app moves to rung 2 or 3 and after any change to login, roles or the
+   data it touches: start a subagent with no conversation history, give it the repository and
+   `references/review.md`, and fix what it finds or tell the user why not.
+3. **From outside**: after each deploy, the platform file's checks against the live address
+   (for example, that it does not open without login).
+4. **The user's own test**: one short thing the user does themselves at the live address (log in,
+   add a row, see it appear), at phone width too. "Done" means the user has seen it.
+
+## Who helps
+
+Some steps need rights the user does not have: a new repository, platform access, an account in a
+business system, a secret only an administrator can see. `profile.contacts` says who does them:
+the company's own development contact if the company has one, and Silon. Write the step as a
+self-contained request the user can forward (`references/human-steps.md`), record it in
+`app.yaml` under `pending_human_steps`, and continue with what does not depend on it.
+
+## Way of working
+
+- Plain language in `profile.language`, technical terms explained in brackets once. Ask everything
+  in one round; "en tiedä" means you decide and say what you decided. Never ask what you can find
+  out.
+- Say after each step what happens next and who does it. Commit often, as the user's own identity.
+- Follow the repository's `## Languages` block; a new repository gets code, comments and commit
+  messages in English and the rest in `profile.language`.
+- Update `app.yaml` when something it records changes, in the same commit.
+- **A new request on an existing app** is compared with the definition in its README. Inside it:
+  go on. Outside it: say so and let the user choose between widening the definition (they confirm
+  the new version, as the first time) and a separate app. A request that changes the rung goes
+  back to `references/rungs.md`.
+- **Automated runs** (an issue runner, a scheduled agent): every "ask the user" becomes a question
+  on the issue; never guess a production permission or a business-system write.
+
+## When to read a reference
+
+| You observe | Read |
+|---|---|
+| Choosing where a new app is built, or an app is about to touch more than its rung allows | `references/rungs.md` |
+| Setting up, deploying or changing an app on the profile's platform; a database, schedule, secret, restore or AI call | `references/platforms/<profile.platform.name>.md` |
+| A step needs rights the user lacks, or `pending_human_steps` is not empty | `references/human-steps.md` |
+| An app moves to rung 2 or 3, login, roles or data kinds change, or the user asks for a check | `references/review.md` |
+| Creating `app.yaml` or the profile is unclear | `references/profile.md` |

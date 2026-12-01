@@ -1,0 +1,20 @@
+# What this app is, who answers for it and where it runs.
+# Update in the same commit as the change it records.
+app:
+  name: null
+  purpose: null          # one sentence: what it helps with and for whom
+  owner: null            # company email of the person who answers for it
+  rung: null             # 0-3, references/rungs.md
+platform:
+  name: null             # e.g. cloudflare
+  address: null          # the live address
+  database: null         # d1 | postgres | null
+jobs: []                 # - { schedule: "17 * * * *", does: "...", alerts: "who gets the failure" }
+systems: []              # - { name: "...", reads: true, writes: false, identity: "..." }
+data:
+  personal: false        # true if it handles data about people beyond colleagues' names and work addresses
+  notes: null
+review:
+  fresh_look: null       # date of the last fresh look (references/review.md)
+  rung3_by: null         # who approved a rung 3 app, and when
+pending_human_steps: []  # - { what: "...", who: "...", asked_on: "YYYY-MM-DD" }

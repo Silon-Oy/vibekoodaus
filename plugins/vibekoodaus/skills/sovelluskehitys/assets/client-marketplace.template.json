@@ -1,0 +1,22 @@
+{
+  "name": "<org>-vibekoodaus",
+  "owner": { "name": "Silon Oy" },
+  "plugins": [
+    {
+      "name": "vibekoodaus",
+      "description": "Silonin yleinen vibekoodausplugin",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Silon-Oy/vibekoodaus.git",
+        "path": "plugins/vibekoodaus",
+        "ref": "vibekoodaus--v<version>",
+        "sha": "<40-character commit sha of that tag>"
+      }
+    },
+    {
+      "name": "vibekoodaus-profiili",
+      "description": "<Company>'s profile for the vibe-coding plugin",
+      "source": "./plugins/vibekoodaus-profiili"
+    }
+  ]
+}
