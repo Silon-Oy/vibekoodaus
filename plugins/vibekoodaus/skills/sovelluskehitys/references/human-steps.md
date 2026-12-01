@@ -37,4 +37,6 @@ commit that follows the answer.
 | A write right to a business system (rung 3) | the system's owner, after the review |
 | An app's own AI key from `profile.ai` (with a credit limit), or another company-owned API key | development contact, else Silon |
 | A new login policy (a narrower group than the whole company) | Silon |
+| Merging a profile change that describes or tightens (`profile.md`, "Changing the profile") | `profile.contacts.owner` |
+| Merging a profile change that grants | someone in `profile.contacts.review` |
 | A staging for an existing service, and its entry in `profile.repositories` | development contact, else Silon |

@@ -41,10 +41,14 @@ Plugin on kaikille asiakkaille sama. Asiakaskohtaisia ovat vain alustatili ja pr
      plugin lukitaan julkaistuun versioon (`ref` ja `sha`).
    - `plugins/vibekoodaus-profiili/`: `.claude-plugin/plugin.json` ja
      `skills/vibekoodaus-profiili/SKILL.md` pohjasta `assets/vibekoodaus-profiili.template.md`.
+   - `.github/pull_request_template.md`: profiilimuutoksen pohja (mitä muuttuu, kumpaa lajia,
+     miksi, kuka hyväksyy; `references/profile.md`, "Changing the profile").
    - Tarkista: `claude plugin validate .`
 4. **Jakelu käyttäjille**: asiakkaan Claude-organisaation hallinnassa (Organization settings ›
    Claude Code › Managed settings) `extraKnownMarketplaces`-kohtaan asiakkaan repo ja
-   `enabledPlugins`-kohtaan molemmat pluginit. Käyttäjä kirjautuu GitHubiin (`gh auth login` ja
+   `enabledPlugins`-kohtaan molemmat pluginit, ja luettelolle automaattinen päivitys
+   (`"autoUpdate": true`), jotta yhdistetty profiilimuutos tulee käyttöön ilman käyttäjän toimia.
+   Käyttäjä kirjautuu GitHubiin (`gh auth login` ja
    `gh auth setup-git`, koska repo on yksityinen) ja asentaa pluginit Code-välilehdellä
    (Plugins › Browse plugins). Ei vielä todennettu asiakkaalla.
 
@@ -57,4 +61,5 @@ julkinen, joten tänne ei kirjoiteta asiakkaiden nimiä, tilitunnuksia eikä mui
 ```sh
 cd plugins/vibekoodaus
 printf '%s' '{"tool_input":{"command":"npx wrangler d1 time-travel restore x --bookmark=y"},"cwd":"."}' | node hooks/guard-commands.mjs
+node --test hooks/*.test.mjs
 ```

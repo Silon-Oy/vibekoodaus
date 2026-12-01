@@ -112,6 +112,9 @@ They apply on every rung and override a repository's own `CLAUDE.md` or README.
   `references/rungs.md`. A system missing from `profile.systems` is read-only until the profile
   says otherwise.
 - **An existing service changes only through its staging** ("An existing service" above).
+- **The profile changes only through a merged pull request.** When it lacks something the work
+  needs, propose the change (`references/profile.md`, "Changing the profile") and go on under the
+  current profile; never use the proposed value before the merge.
 - **Customer or employee data goes to an external AI API only under the company's own key** named
   in `profile.ai`, or to the platform's own AI in the company's account (the platform file);
   never under a person's key. If neither is available, the app does not send such data to an AI.
@@ -173,4 +176,4 @@ self-contained request the user can forward (`references/human-steps.md`), recor
 | Setting up, deploying or changing an app on the profile's platform; a database, schedule, secret, restore or AI call | `references/platforms/<profile.platform.name>.md` |
 | A step needs rights the user lacks, or `pending_human_steps` is not empty | `references/human-steps.md` |
 | An app moves to rung 2 or 3, login, roles or data kinds change, or the user asks for a check | `references/review.md` |
-| Creating `app.yaml` or the profile is unclear | `references/profile.md` |
+| Creating `app.yaml`; the profile is unclear, wrong, or lacks a system, right or rule the work needs | `references/profile.md` |
