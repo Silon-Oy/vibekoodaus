@@ -45,6 +45,20 @@ member.
    deploy the normal settings again. A `wrangler secret put` that says "Success" proves nothing;
    the watcher's log does (Workers › ops-watch › Observability).
 
+## The user's access
+
+Checked when an app moves to this platform (`rungs.md`, "Moving to the platform"), not at every
+session start. Work on the repository, the tests and `wrangler dev` go on meanwhile; none of them
+needs an account.
+
+1. `npx wrangler whoami` lists `profile.platform.account.account_id`: ready.
+2. Not logged in: the user runs `npx wrangler login`, which opens the browser. They sign in
+   themselves.
+3. No Cloudflare login, or the account is not in the list: request access
+   (`human-steps.md`, "Access to the profile's platform account"). Cloudflare emails an invitation
+   to the user's company address; accepting it creates their Cloudflare login, with a password
+   they choose. Walk them through it step by step, then step 2.
+
 ## Per app
 
 **Before the first file**, decide D1 or Postgres. Choose Postgres from the start when the app

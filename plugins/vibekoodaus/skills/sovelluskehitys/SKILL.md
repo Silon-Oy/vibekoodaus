@@ -32,9 +32,9 @@ claimed.
    it, stop: say that the company's profile is missing and that Silon sets it up. Every
    `profile.*` below refers to it.
 2. **Not in Claude Code** (claude.ai chat, Cowork): only a rung 0 app is built here
-   (`references/rungs.md`). For anything else say that apps are built on the Code tab of the
-   Claude desktop app, because only there can Claude run, test and save the app, and stop; do not
-   write app code in a chat.
+   (`references/rungs.md`). When the work outgrows it, propose the move as `references/rungs.md`
+   "Moving to the platform" says: only on the Code tab of the Claude desktop app can Claude run,
+   test and save the app. Do not write app code for a higher rung in a chat.
 3. **No folder**: ask the user to open the app's folder or choose one where you clone the
    repository. **A folder inside Google Drive, iCloud, OneDrive or another syncing folder**: move
    the work out, because sync corrupts `.git`.
@@ -158,6 +158,10 @@ self-contained request the user can forward (`references/human-steps.md`), recor
   in one round; "en tiedä" means you decide and say what you decided. Never ask what you can find
   out.
 - Say after each step what happens next and who does it. Commit often, as the user's own identity.
+- **At every step that is technical for the user** (installing a tool, logging in to GitHub or the
+  platform, accepting an invitation, a terminal command, an error they do not understand), tell
+  them they can also ask the technical contact, `profile.contacts.development` or else
+  `profile.contacts.silon`, by name and channel. Asking is normal, not a failure.
 - Follow the repository's `## Languages` block; a new repository gets code, comments and commit
   messages in English and the rest in `profile.language`.
 - Update `app.yaml` when something it records changes, in the same commit.
@@ -172,7 +176,7 @@ self-contained request the user can forward (`references/human-steps.md`), recor
 
 | You observe | Read |
 |---|---|
-| Choosing where a new app is built, or an app is about to touch more than its rung allows | `references/rungs.md` |
+| Choosing where a new app is built; an Artifact or a one-person tool needs more than its rung allows | `references/rungs.md` |
 | Setting up, deploying or changing an app on the profile's platform; a database, schedule, secret, restore or AI call | `references/platforms/<profile.platform.name>.md` |
 | A step needs rights the user lacks, or `pending_human_steps` is not empty | `references/human-steps.md` |
 | An app moves to rung 2 or 3, login, roles or data kinds change, or the user asks for a check | `references/review.md` |
