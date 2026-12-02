@@ -59,6 +59,19 @@ Plugin on kaikille asiakkaille sama. Asiakaskohtaisia ovat vain alustatili ja pr
    ladata sinne, koska organisaation skillit näkyvät myös Code-välilehdellä ja skill latautuisi
    kahdesti.
 
+**Asiakas, jonka Claude-työtila synkkaa jo marketplacen GitHubista** (repo, jonka tarkistaa
+`Silon-Oy/claude-marketplace-tools`): kohdat 3–5 tehdään siihen repoon eikä erilliseen
+`<org>/vibekoodaus`-repoon.
+- Tämä plugin kopioidaan repoon lukittuna (`tools/repo.json`, `vendored`: `repo`, `path`, `ref`,
+  `sha`) ja päivitetään tarkistimen `--vendor`-valinnalla. claude.ai synkkaa vain repon omat
+  `./plugins/<nimi>`-kansiot, joten git-subdir-lähde ei käy.
+- Profiili on oma pluginsa, joka rakennetaan repon lähteestä kuten muutkin. Profiilin tekstiin
+  kirjoitetaan repo ja lähteen polku, koska ne poikkeavat oletuksesta.
+- Pluginien Install-taso on Available to install. Synkattu plugin näkyy myös chatissa, joten
+  erillistä chatin skilliä ei tehdä. Code-välilehdelle pluginit asennetaan samasta reposta.
+- Ei vielä todennettu: hyväksyykö synkka hookit sisältävän pluginin, ja tuleeko synkattu plugin
+  Code-välilehdelle ilman erillistä asennusta.
+
 **Uusi versio**: nosta `plugin.json`:n versio, merkitse julkaisu `claude plugin tag
 plugins/vibekoodaus` ja päivitä asiakkaiden repoissa `ref` ja `sha` pull requestilla. Jos `rungs.md`:n luvut "Rung 0"
 tai "Moving to the platform" muuttuvat, päivitä myös chatin skillin pohja ja asiakkaiden
