@@ -3,11 +3,13 @@
 ## The profile
 
 Each client has a skill named `vibekoodaus-profiili`, built from
-`assets/vibekoodaus-profiili.template.md`, in its own plugin in the repository
-`<profile.github.org>/vibekoodaus`. That repository is the client's plugin marketplace: it lists
-this generic plugin, pinned to a released version, and the profile plugin (the plugin README,
-"Asiakkaan käyttöönotto"). Silon writes the profile when setting the client up; later changes
-follow "Changing the profile" below. The generic skill reads it at the start of every session.
+`assets/vibekoodaus-profiili.template.md`, in its own plugin in the client's plugin marketplace.
+Usually that is the repository `<profile.github.org>/vibekoodaus`, which lists this generic plugin
+pinned to a released version and the profile plugin. A client whose Claude workspace already syncs
+a marketplace from GitHub carries both there instead, this plugin as a copy of a released version
+(the plugin README, "Asiakkaan käyttöönotto"). The profile names its repository and, when that
+repository builds its plugins from a source, where the profile's source is. Silon writes the
+profile when setting the client up; later changes follow "Changing the profile" below. The generic skill reads it at the start of every session.
 Never guess an account, a contact or a system's rule the profile does not give.
 
 Two keys need a check before Silon writes them:
@@ -56,10 +58,11 @@ user what is missing and why, and go on under the current profile meanwhile.
   any change to `ai`, `platform`, `identity`, `github` or `contacts.review`, or a forbidden data
   kind removed. Someone in `contacts.review` approves. When unsure, it is granting.
 
-**How:** in a clone of `<github.org>/vibekoodaus`, on a branch `profiili/<topic>`, change the YAML,
-raise the version in `plugins/vibekoodaus-profiili/.claude-plugin/plugin.json` so installs see an
-update, and open a pull request with the repository's template: what changes, which kind, why,
-and who approves. A user who cannot push opens an issue there with the same content. The plugin's
+**How:** in a clone of the repository the profile names, on a branch `profiili/<topic>`, change
+the YAML where the profile says (its source, when the repository builds its plugins, and then run
+that build), raise the version in `plugins/vibekoodaus-profiili/.claude-plugin/plugin.json` so
+installs see an update, and open a pull request, with the repository's template when it has one:
+what changes, which kind, why, and who approves. A user who cannot push opens an issue there with the same content. The plugin's
 hook refuses a push to the main branch, a merge, and an edit to the installed profile.
 
 ## app.yaml
