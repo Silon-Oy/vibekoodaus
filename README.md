@@ -23,7 +23,7 @@ Rakenteilla. Valmiina:
 
 Linjaukset: pohjarepoja ei tehdä, vaan Claude rakentaa repon skillin ja alustaohjeen sääntöjen
 pohjalta. Asiakas voi kehittää myös olemassa olevia palveluja (esim. ERP), mutta vain profiilin
-`repositories`-listaamia ja vain stagingin kautta.
+`repositories`-listaamia, ja stagingin kautta silloin, kun palvelulla sellainen on.
 
 Puuttuu: jakaminen ja luovutus, säännöllinen tietoturvatarkistus ja muut alustaohjeet (Cloud Run,
 Azure).

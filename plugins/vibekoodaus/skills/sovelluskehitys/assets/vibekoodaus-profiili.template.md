@@ -38,7 +38,7 @@ systems: []                       # - name: ERP
                                   #   read: "<how apps read it, which identity>"
                                   #   write: none | "<rule, test environment, who approves>"
 repositories: []                  # - repo: <Org>/<repo>
-                                  #   staging: { address: ..., deploy: "<how a branch gets there>" }
+                                  #   staging: { address: ..., deploy: "<how a branch gets there>" }  # or null when there is none
                                   #   production: { by: silon, route: "<e.g. PR to main, then the deploy workflow>" }  # by: silon | development | client
 ai: null                          # or { provider: openrouter, keys: "one per app, credit limit, created by <contact>", data: "zero data retention on" }
 data:
