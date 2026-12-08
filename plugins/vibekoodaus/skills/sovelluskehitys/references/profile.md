@@ -31,7 +31,7 @@ Two keys need a check before Silon writes them:
 | `platform.account` | The platform account (Cloudflare: `account_id`, Access team domain, the company-wide Access policy, alert sender and recipients) |
 | `platform.postgres` | Provider and region for apps that need Postgres, or `null` |
 | `systems` | The company's business systems: owner, how apps may read, whether and how they may write |
-| `repositories` | Existing services the company may change (SKILL.md, "An existing service"): the repository; `staging` (its address, and how a branch gets there); `production` (`by`: `silon`, `development` or `client`, and the `route`). A service without a staging is not listed |
+| `repositories` | Existing services the company may change (SKILL.md, "An existing service"): the repository; `staging` (its address, and how a branch gets there; `null` when the service has none); `production` (`by`: `silon`, `development` or `client`, and the `route`) |
 | `ai` | The company's AI service (`provider`), who creates an app's key and with what limit (`keys`), and its data setting (`data`); or `null` |
 | `data.artifacts` | What data may go into rung 0 Artifacts |
 | `data.forbidden` | Data no app may handle |
@@ -45,8 +45,8 @@ grant itself.
 
 **Propose a change when** the user names a system `systems` lacks; an app needs more than the
 profile allows (a read, a write, a data kind); a value proves wrong (a contact who has left, an
-alert address that bounces, an account id that does not match); an existing service has a staging
-but is missing from `repositories`; or the user states a company rule the profile lacks. Tell the
+alert address that bounces, an account id that does not match); the user wants to change an existing
+service missing from `repositories`, or a listed service gets a staging; or the user states a company rule the profile lacks. Tell the
 user what is missing and why, and go on under the current profile meanwhile.
 
 **Who approves:**

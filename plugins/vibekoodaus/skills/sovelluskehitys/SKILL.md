@@ -73,19 +73,25 @@ claimed.
 ## An existing service
 
 The company may also change services built earlier (its ERP, a booking system), but only those
-`profile.repositories` lists, and only through their staging. These services already take
-payments, open doors or keep records, and when nobody can review the change, it has to be seen
-working somewhere that is not production.
+`profile.repositories` lists. These services already take payments, open doors or keep
+records, so a change is seen working somewhere other than production whenever the service has
+such a place.
 
-- **No staging, no change.** If the repository is not in the profile or has no `staging`, stop,
-  say why, and write the request for one (`references/human-steps.md`).
+- **Not in the profile, no change.** If the repository is not in `profile.repositories`, stop,
+  say why, and write the request for its entry (`references/human-steps.md`).
 - The repository's own `CLAUDE.md` and README decide how its code is written; the rules in this
   skill decide what may happen.
-- Work on a branch, deploy it to staging as the profile says, and the user tests the change
-  there. Staging uses test accounts of every outside service (payment test mode, a test door or
-  device, a test mailbox) and no copy of production personal data. A staging that calls a
-  production service is not a staging: stop and say so.
-- Then open a pull request: what changed, how it was tested in staging, what the user saw.
+- **With a `staging`**: work on a branch, deploy it to staging as the profile says, and the user
+  tests the change there. Staging uses test accounts of every outside service (payment test mode,
+  a test door or device, a test mailbox) and no copy of production personal data. A staging that
+  calls a production service is not a staging: stop and say so.
+- **Without a `staging`**: work on a branch and test what can be tested outside production, for
+  example by running the service locally as its README says, with test accounts of outside
+  services and no copy of production personal data. Tell the user at the start that the change
+  is seen working in production for the first time, so the review before the deploy carries more
+  weight.
+- Then open a pull request: what changed, how it was tested (in staging, locally, or not at all)
+  and what stayed untested, and what the user saw.
   `repositories[].production.by` says who takes it to production. Silon or the development
   contact: they review, merge and deploy. `client`: the user may merge and deploy along the
   profile's `route`, after the fresh look and with their explicit permission for that deploy.
@@ -111,7 +117,8 @@ They apply on every rung and override a repository's own `CLAUDE.md` or README.
 - **The company's business systems are written only on rung 3**, after the review in
   `references/rungs.md`. A system missing from `profile.systems` is read-only until the profile
   says otherwise.
-- **An existing service changes only through its staging** ("An existing service" above).
+- **An existing service changes only when `profile.repositories` lists it**, and through its
+  staging when it has one ("An existing service" above).
 - **The profile changes only through a merged pull request.** When it lacks something the work
   needs, propose the change (`references/profile.md`, "Changing the profile") and go on under the
   current profile; never use the proposed value before the merge.

@@ -39,4 +39,4 @@ commit that follows the answer.
 | A new login policy (a narrower group than the whole company) | Silon |
 | Merging a profile change that describes or tightens (`profile.md`, "Changing the profile") | `profile.contacts.owner` |
 | Merging a profile change that grants | someone in `profile.contacts.review` |
-| A staging for an existing service, and its entry in `profile.repositories` | development contact, else Silon |
+| An existing service's entry in `profile.repositories`, and its staging when one is set up | development contact, else Silon |
