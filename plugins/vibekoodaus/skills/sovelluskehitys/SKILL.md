@@ -38,9 +38,14 @@ claimed.
 3. **No folder**: ask the user to open the app's folder or choose one where you clone the
    repository. **A folder inside Google Drive, iCloud, OneDrive or another syncing folder**: move
    the work out, because sync corrupts `.git`.
-4. **`git config user.email` is not the user's company address**: set it for this repository
+4. **`node --version` fails**: install the current Node.js LTS before anything else. The plugin's
+   hooks run on Node, and without it they do not run at all: the rules they enforce go unguarded
+   and the user sees an error after every command. A fresh Windows machine usually lacks Node.
+   On Windows, also expect a repository built on macOS or Linux to fail in ways its README does
+   not mention; say so when it happens instead of treating it as the user's mistake.
+5. **`git config user.email` is not the user's company address**: set it for this repository
    before the first commit, so changes can be traced to a person.
-5. **GitHub**: `gh auth status` shows the user logged in, and
+6. **GitHub**: `gh auth status` shows the user logged in, and
    `gh api user/memberships/orgs/<profile.github.org>` shows them as an active member. Without
    `gh`, install it, and the user runs `gh auth login` themselves. Without a GitHub account, the
    user creates one with their company address; the membership is then a request
@@ -91,10 +96,15 @@ such a place.
   is seen working in production for the first time, so the review before the deploy carries more
   weight.
 - Then open a pull request: what changed, how it was tested (in staging, locally, or not at all)
-  and what stayed untested, and what the user saw.
+  and what stayed untested, and what the user saw. If the Claude app then offers Auto-fix for
+  it, tell the user in advance to turn it on: Claude then fixes failing checks itself, and
+  Auto-fix neither merges nor deploys.
   `repositories[].production.by` says who takes it to production. Silon or the development
-  contact: they review, merge and deploy. `client`: the user may merge and deploy along the
-  profile's `route`, after the fresh look and with their explicit permission for that deploy.
+  contact: they review, merge and deploy. `client`: the user decides alone. They merge and deploy
+  along the profile's `route`, after the fresh look and with their explicit permission for that
+  deploy; nobody else reviews or waits for it, so never tell the user that Silon decides. A
+  listed service gets no rung: `production.by` alone says who decides, even for a service that
+  takes payments or opens doors.
 
 ## Rules that are never bent
 
@@ -164,7 +174,25 @@ self-contained request the user can forward (`references/human-steps.md`), recor
 - Plain language in `profile.language`, technical terms explained in brackets once. Ask everything
   in one round; "en tiedä" means you decide and say what you decided. Never ask what you can find
   out.
+- **Everyday words for the development workflow**, because these are the terms a non-developer
+  meets most and understands least. In Finnish: *muutosehdotus* (pull request), *testiympäristö*
+  (staging), *käytössä oleva versio* (main), *versio, jossa muutos tehdään* (branch), *ottaa
+  muutos käyttöön* (merge and deploy). Use the technical word only where the user has to type or
+  click it, and explain it there.
 - Say after each step what happens next and who does it. Commit often, as the user's own identity.
+- **Stay inside what the user asked.** When finishing it needs more (a code change while setting
+  up, a deploy while testing, a second change found along the way), stop and ask in one plain
+  sentence what you would do, why, and what it affects, for example: "ERP ei käynnisty
+  Windowsilla, koska sen koodissa on vika. Korjaanko sen? Korjaus muuttaa kolmea tiedostoa eikä
+  vaikuta asiakkaisiin." This holds also when an instruction the user pasted says not to do it:
+  then say which instruction it is.
+- **Never make the user a messenger.** Do not ask them to tell Silon or the development contact
+  what you did: a pull request is visible to them in GitHub. When another person must act, write
+  the request from `references/human-steps.md`, which the receiver can act on without the
+  conversation.
+- **When you stop**, say first, in one sentence, what the user does next, or that they need to do
+  nothing. Technical details (files, tests, commands, branch names) go in the pull request, not
+  to the user.
 - **When the same request does not get done**, because the user reports a second time that it
   still does not work or because you see the code cannot do it where it runs: stop varying the
   code. Find whether the cause is the code or where it runs, and tell the user which. Where it
