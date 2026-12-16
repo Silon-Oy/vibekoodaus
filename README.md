@@ -20,6 +20,8 @@ Rakenteilla. Valmiina:
   `profile.md` (profiilin ja `app.yaml`:n avaimet).
 - `assets/vibekoodaus-profiili.template.md`: asiakkaan profiiliskillin pohja.
   `assets/app.template.yaml`: sovelluksen `app.yaml`-pohja.
+  `assets/fresh-start/`: hook, joka tulee jokaiseen sovellusrepoon ja kertoo Claudelle session
+  alussa, jos paikallinen kopio on vanhentunut (testit: `hooks/main-freshness.test.mjs`).
 
 Linjaukset: pohjarepoja ei tehdä, vaan Claude rakentaa repon skillin ja alustaohjeen sääntöjen
 pohjalta. Asiakas voi kehittää myös olemassa olevia palveluja (esim. ERP), mutta vain profiilin
