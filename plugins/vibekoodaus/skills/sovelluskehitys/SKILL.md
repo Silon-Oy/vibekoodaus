@@ -50,10 +50,39 @@ claimed.
    `gh`, install it, and the user runs `gh auth login` themselves. Without a GitHub account, the
    user creates one with their company address; the membership is then a request
    (`references/human-steps.md`). Never use a personal organisation or another company's instead.
-6. **`app.yaml` exists**: read it and act on "When to read a reference". **A repository in
+7. **Start from the version in use.** In an existing repository, before reading its instructions or
+   changing anything, run `git fetch origin` and get up to date as "The newest version" below
+   says. An old copy also carries old instructions, so this cannot wait for them.
+8. **`app.yaml` exists**: read it and act on "When to read a reference". **A repository in
    `profile.repositories`** is an existing service: follow "An existing service" below; it gets no
    `app.yaml`. **Any other repository without it** was built before this skill: read its
    `CLAUDE.md` and README, and offer once to create `app.yaml` from what you observe.
+
+## The newest version
+
+Keeping the copy current is your work. The user does not know what a branch is, so they cannot
+tell you that the copy is old, and a question about pulling or merging only stops them. They hear
+the outcome in plain words ("Hain ensin uusimman version").
+
+- **Nothing uncommitted, and every commit is already in `origin/main`**: `git merge --ff-only
+  origin/main`, without asking, because nothing can be lost. Read the repository's instructions
+  again if they changed, and make the change on a new branch from `origin/main`.
+- **The branch's pull request is merged or closed** (`gh pr list --head <branch> --state all`):
+  that work is over, whatever the branch still shows. New work starts on a new branch from
+  `origin/main`.
+- **Unfinished work** (uncommitted changes, or commits without a merged pull request): never
+  discard it. Say in plain words what was left unfinished and ask whether to finish it first.
+  Then commit it, merge `origin/main` into its branch, and run the tests before continuing.
+- **One change at a time into use.** When the user may take changes into use themselves, offer it
+  as soon as the checks pass, and start the next change from the result. Pull requests left
+  waiting side by side start to conflict with each other, and the user cannot untangle them. Look
+  at the open ones (`gh pr list`) before starting something new. If one no longer merges, merge
+  `origin/main` into its branch and fix the conflict yourself.
+- **A repository without the session start hook** gets it with the next change:
+  `assets/fresh-start/` (`main-freshness.mjs` to `.claude/hooks/`, `settings.json` to `.claude/`,
+  merged into an existing one). Both must be in version control, so check that `.gitignore` lets
+  them through. The hook then reports an old copy at the start of every session, even when
+  nobody thinks of this skill.
 
 ## A new app
 
@@ -73,7 +102,8 @@ claimed.
 - Then: a private repository in `profile.github.org`. There is no template: write what this app
   needs, following the platform file (`references/platforms/<profile.platform.name>.md`), which
   says what every app there must get right. Add `app.yaml` from `assets/app.template.yaml`, a
-  `CLAUDE.md` with the `## Languages` block, and the definition in the README.
+  `CLAUDE.md` with the `## Languages` block, the session start hook from `assets/fresh-start/`
+  ("The newest version" above), and the definition in the README.
 
 ## An existing service
 
