@@ -39,8 +39,8 @@ claimed.
    repository. **A folder inside Google Drive, iCloud, OneDrive or another syncing folder**: move
    the work out, because sync corrupts `.git`.
 4. **`node --version` fails**: install the current Node.js LTS before anything else. The plugin's
-   hooks run on Node, and without it they do not run at all: the rules they enforce go unguarded
-   and the user sees an error after every command. A fresh Windows machine usually lacks Node.
+   hooks run on Node. Without it work goes on, but the rules they enforce go unguarded, and an
+   edit or a deploy may show a hook error. A fresh Windows machine usually lacks Node.
    On Windows, also expect a repository built on macOS or Linux to fail in ways its README does
    not mention; say so when it happens instead of treating it as the user's mistake.
 5. **`git config user.email` is not the user's company address**: set it for this repository
