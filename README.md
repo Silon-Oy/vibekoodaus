@@ -14,6 +14,10 @@ Rakenteilla. Valmiina:
 - `plugins/vibekoodaus/hooks/`: hook, joka kysyy luvan ennen D1-kannan palautusta ja estää
   julkaisun, jos `wrangler.jsonc` päästäisi kirjautumisen ohi tai ei nimeä tiliä.
   `wrangler-config.mjs` on tarkistuksen kanoninen versio; koesovelluksen kopio korvataan sillä.
+  Hookit latautuvat jokaiselle, jolla plugin on, myös Coworkissa ja muussa kuin sovellustyössä.
+  Siksi komentohook ajetaan vain komennoille, joista sillä on sääntö (`if`), eikä hook, joka ei
+  käynnisty (Node puuttuu), estä työtä (`"onFailure": "continue"`). Uusi sääntö tarvitsee myös
+  oman `if`-ehdon; `hooks-config.test.mjs` tarkistaa molemmat.
 
 - `plugins/vibekoodaus/skills/sovelluskehitys/SKILL.md` ja referenssit `rungs.md` (portaat 0–3),
   `human-steps.md` (kuka auttaa, kun oikeus puuttuu), `review.md` (tuore katse),
