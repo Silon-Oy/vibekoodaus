@@ -10,7 +10,7 @@ description: >
   or security check. Also for changing the code of an existing company service ("korjaa
   ERP:stä", "lisää tähän järjestelmään") and for its staging. Needs the client profile skill
   vibekoodaus-profiili. Not for documents or presentations, not for the settings of bought
-  software (Odoo, CRM, WordPress admin), and not for editing skills or CLAUDE.md files.
+  software (Odoo, CRM, WordPress admin), and not for editing skills, AGENTS.md or CLAUDE.md files.
 ---
 
 # App development
@@ -56,7 +56,8 @@ claimed.
 8. **`app.yaml` exists**: read it and act on "When to read a reference". **A repository in
    `profile.repositories`** is an existing service: follow "An existing service" below; it gets no
    `app.yaml`. **Any other repository without it** was built before this skill: read its
-   `CLAUDE.md` and README, and offer once to create `app.yaml` from what you observe.
+   `AGENTS.md` (or `CLAUDE.md`) and README, and offer once to create `app.yaml` from what you
+   observe.
 
 ## The newest version
 
@@ -101,9 +102,10 @@ the outcome in plain words ("Hain ensin uusimman version").
   read their descriptions and `app.yaml`. Extending an existing app usually beats a second copy.
 - Then: a private repository in `profile.github.org`. There is no template: write what this app
   needs, following the platform file (`references/platforms/<profile.platform.name>.md`), which
-  says what every app there must get right. Add `app.yaml` from `assets/app.template.yaml`, a
-  `CLAUDE.md` with the `## Languages` block, the session start hook from `assets/fresh-start/`
-  ("The newest version" above), and the definition in the README.
+  says what every app there must get right. Add `app.yaml` from `assets/app.template.yaml`, an
+  `AGENTS.md` with the `## Languages` block and the repository's rules, a `CLAUDE.md` whose only
+  line is `@AGENTS.md` (Claude Code reads AGENTS.md only through it), the session start hook
+  from `assets/fresh-start/` ("The newest version" above), and the definition in the README.
 
 ## An existing service
 
@@ -114,8 +116,8 @@ such a place.
 
 - **Not in the profile, no change.** If the repository is not in `profile.repositories`, stop,
   say why, and write the request for its entry (`references/human-steps.md`).
-- The repository's own `CLAUDE.md` and README decide how its code is written; the rules in this
-  skill decide what may happen.
+- The repository's own `AGENTS.md` (or `CLAUDE.md`) and README decide how its code is written;
+  the rules in this skill decide what may happen.
 - **With a `staging`**: work on a branch, deploy it to staging as the profile says, and the user
   tests the change there. Staging uses test accounts of every outside service (payment test mode,
   a test door or device, a test mailbox) and no copy of production personal data. A staging that
@@ -138,7 +140,7 @@ such a place.
 
 ## Rules that are never bent
 
-They apply on every rung and override a repository's own `CLAUDE.md` or README.
+They apply on every rung and override a repository's own `AGENTS.md`, `CLAUDE.md` or README.
 
 - **Login is the company account, handled by the platform**, never by code in the app: Cloudflare
   Access on the default platform. Who the user is comes only from the platform's verified token.
